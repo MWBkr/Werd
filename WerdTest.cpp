@@ -82,4 +82,20 @@ TEST(WerdTest, guess_limit_test) {
   ASSERT_EQ(6, game.guesses());
 }
 
+TEST(WerdTest, empty_on_empty_test) {
+  Werd game("");
+  ASSERT_EQ(true, game.guess(""));
+}
+
+
+TEST(WerdTest, shorter_guess_test) {
+  Werd game("correct");
+  ASSERT_EQ(7, game.distance("wrong"));
+}
+
+TEST(WerdTest, longer_guess_test) {
+  Werd game("hmmm");
+  ASSERT_EQ(4, game.distance("heeeyyyyy"));
+}
+
 
